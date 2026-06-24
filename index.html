@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Blog Platform</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,#74ebd5,#acb6e5);
+text-align:center;
+}
+
+.container{
+width:450px;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:15px;
+box-shadow:0 0 10px gray;
+}
+
+input,textarea{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:5px;
+border:1px solid #aaa;
+}
+
+
+button{
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+
+.post{
+
+background:#f5f5f5;
+padding:15px;
+margin:15px;
+text-align:left;
+border-radius:10px;
+border-left:5px solid green;
+
+}
+
+
+.delete{
+background:red;
+}
+
+
+.edit{
+background:#007bff;
+}
+
+
+.comment{
+background:#333;
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>📝 My Blog Platform</h1>
+
+
+<h3>Register / Login</h3>
+
+
+<input id="user" placeholder="Username">
+
+<button onclick="login()">Login</button>
+
+
+<hr>
+
+
+<input id="title" placeholder="Blog Title">
+
+
+<textarea id="content" placeholder="Write your blog"></textarea>
+
+
+<button onclick="addPost()">
+Publish Blog
+</button>
+
+
+<div id="posts"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+let blogs=[];
+
+
+
+function login(){
+
+let name=document.getElementById("user").value;
+
+if(name=="")
+alert("Enter username");
+
+else
+alert("Welcome "+name);
+
+}
+
+
+
+
+
+function addPost(){
+
+
+let title=document.getElementById("title").value;
+
+let content=document.getElementById("content").value;
+
+
+if(title=="" || content==""){
+
+alert("Fill all fields");
+return;
+
+}
+
+
+
+let blog={
+
+title:title,
+content:content,
+comments:[]
+
+};
+
+
+blogs.push(blog);
+
+
+display();
+
+
+
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+
+
+}
+
+
+
+
+function display(){
+
+
+let box=document.getElementById("posts");
+
+
+box.innerHTML="";
+
+
+
+blogs.forEach((b,i)=>{
+
+
+box.innerHTML+=`
+
+
+<div class="post">
+
+
+<h2>${b.title}</h2>
+
+<p>${b.content}</p>
+
+
+<button class="edit"
+onclick="editPost(${i})">
+Edit
+</button>
+
+
+<button class="delete"
+onclick="deletePost(${i})">
+Delete
+</button>
+
+
+<br><br>
+
+
+<input id="comment${i}"
+placeholder="Add comment">
+
+
+<button class="comment"
+onclick="addComment(${i})">
+Comment
+</button>
+
+
+
+${b.comments.map(c=>`
+
+<p>💬 ${c}</p>
+
+`).join("")}
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+function deletePost(i){
+
+blogs.splice(i,1);
+
+display();
+
+}
+
+
+
+function editPost(i){
+
+
+let newTitle=prompt(
+"Edit title",
+blogs[i].title
+);
+
+
+let newContent=prompt(
+"Edit content",
+blogs[i].content
+);
+
+
+
+blogs[i].title=newTitle;
+
+blogs[i].content=newContent;
+
+
+display();
+
+
+}
+
+
+
+
+function addComment(i){
+
+
+let text=document.getElementById(
+"comment"+i
+).value;
+
+
+if(text=="") return;
+
+
+
+blogs[i].comments.push(text);
+
+
+display();
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
